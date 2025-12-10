@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}Menu{% endblock %}
+
+{% block main %}
+<div class="container mt-4">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-white" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+            Menu
+        </h1>
+        <p class="text-white-50 lead">Stop les files d'attente. Votre repas est prêt, en un clic</p>
+    </div>
+
+    <div class="sticky-top py-3 mb-5"
+        style="top: 0px; z-index: 999; background: rgba(33, 37, 41, 0.95); backdrop-filter: blur(5px); border-bottom: 2px solid var(--ensias-red);">
+        <div class="d-flex justify-content-center gap-2 overflow-auto px-2">
+            {% for category in menu.keys() %}
+            <a href="#cat-{{ category|replace(' ', '-')|replace('&', '') }}"
+                class="btn btn-outline-light btn-sm rounded-pill text-uppercase px-3 fw-bold"
+                style="white-space: nowrap;">
+                {{ category }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            {% for category, items in menu.items() %}
+            {% if items %}
+            <div id="cat-{{ category|replace(' ', '-')|replace('&', '') }}" class="mb-5 pt-4">
+
+                <div class="d-flex align-items-center mb-3">
+                    <h3 class="text-white m-0 fw-bold border-start border-5 border-danger ps-3">
+                        {{ category }}
+                    </h3>
+                    <div class="ms-3 flex-grow-1 border-bottom border-secondary opacity-50"></div>
+                </div>
+
+                <div class="list-group shadow-lg rounded-4 overflow-hidden">
+                    {% for item in items %}
+                    <div
+                        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between p-4 border-0 border-bottom">
+
+                        <div>
+                            <h5 class="mb-1 fw-bold text-dark" style="font-size: 1.1rem;">
+                                {{ item.name }}
+                            </h5>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="fw-bold text-danger fs-5" style="min-width: 60px; text-align: right;">
+                                {{ item.price }} DH
+                            </span>
+
+                            {% if session["user_id"] %}
+                            <form action="/order" method="post" class="m-0">
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit"
+                                    class="btn btn-dark rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                    style="width: 40px; height: 40px; background-color: var(--ensias-red); border:none; transition: transform 0.2s;">
+                                    <span class="fs-4 fw-bold" style="margin-top: -2px;">+</span>
+                                </button>
+                            </form>
+                            {% else %}
+                            <a href="/login" class="text-decoration-none text-muted fs-4" title="Se connecter">🔒</a>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+            {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Petit effet quand on passe la souris sur le bouton + */
+    .btn-dark:hover {
+        transform: scale(1.15);
+        background-color: #b01c12 !important;
+    }
+
+    /* Effet sur la ligne du menu */
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

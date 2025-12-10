@@ -1,0 +1,157 @@
+/* --- THÈME ENSIAS : RED & PINE FOREST --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* ROUGE ENSIAS (selon ton logo) */
+    --ensias-red: #da291c;
+    --ensias-dark: #8a1015;
+    --card-bg: rgba(255, 255, 255, 0.95);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    /* Texte en blanc pour être lisible sur le fond sombre */
+
+    /* 1. Couleur de fond de secours (Gris anthracite) */
+    background-color: #212529;
+
+    /* 2. L'image de fond AVEC le filtre sombre */
+    /* Le linear-gradient ajoute un voile noir à 80% (0.8) pour que le texte ressorte bien */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+        url('/static/sapin-art.jpg');
+
+    /* 3. Les réglages magiques pour adapter l'image verticale */
+    background-size: cover;
+    /* L'image zoome pour couvrir tout l'écran */
+    background-position: center;
+    /* On centre sur le sapin */
+    background-attachment: fixed;
+    /* L'image reste fixe quand on scrolle (Effet Parallaxe) */
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar Transparente */
+/* --- NAVBAR TRANSPARENTE (Pour voir le sapin) --- */
+.navbar {
+    /* Le fond devient invisible */
+    background: transparent !important;
+
+    /* On enlève le flou et l'ombre pour une transparence totale */
+    backdrop-filter: none;
+    box-shadow: none;
+
+    /* Juste une petite ligne discrète en bas pour séparer */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    /* IMPORTANT : Pour qu'elle flotte PAR-DESSUS l'image de fond */
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Les liens du menu doivent être BLANCS pour se voir sur le fond sombre */
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    /* Blanc presque pur */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--ensias-red) !important;
+    /* Rouge au survol */
+}
+
+/* Le bouton "Déconnexion" ou "S'inscrire" dans le menu */
+.navbar .btn {
+    backdrop-filter: blur(5px);
+    /* Petit effet de verre sur les boutons */
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--ensias-red) !important;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
+
+/* Cela force le contenu principal à pousser le footer vers le bas */
+main {
+    flex: 1;
+    display: flex;
+    /* Pour pouvoir centrer le contenu */
+    flex-direction: column;
+    /* Verticalement */
+}
+
+
+
+
+/* Titres en blanc pour contraster avec les sapins */
+h1,
+h2 {
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+}
+
+/* Cartes (Menu) */
+.card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-top: 5px solid var(--ensias-red);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+.price-tag {
+    color: var(--ensias-red);
+    font-weight: 800;
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Boutons Rouges */
+.btn-primary,
+.btn-dark {
+    background-color: var(--ensias-red);
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-primary:hover,
+.btn-dark:hover {
+    background-color: var(--ensias-dark);
+}
+
+/* Tableaux */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--ensias-red);
+    color: white;
+}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="row justify-content-center align-items-center h-100">
+        <div class="col-md-5 col-lg-4 my-auto py-5">
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header text-white text-center py-3" style="background-color: var(--ensias-red);">
+                    <h4 class="m-0 fw-bold">Connexion</h4>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form action="/login" method="post">
+
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold small">Code Apogée / Identifiant Staff</label>
+                            <input class="form-control form-control-lg bg-light border-0"
+                                   name="apogee_identifier"
+                                   type="text"
+                                   placeholder="ex: 19001234 ou STAFF"
+                                   required autofocus>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold small">Mot de passe</label>
+                            <input class="form-control form-control-lg bg-light border-0"
+                                   name="password"
+                                   type="password"
+                                   placeholder="••••••"
+                                   required>
+                        </div>
+
+                        <button class="btn btn-dark w-100 btn-lg fw-bold rounded-pill"
+                                type="submit"
+                                style="background-color: var(--ensias-red); border:none;">
+                            SE CONNECTER
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer text-center bg-light py-3 border-0">
+                    <small class="text-muted">Pas encore de compte ? <a href="/register" class="text-decoration-none fw-bold text-danger">S'inscrire</a></small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

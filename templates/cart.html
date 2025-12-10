@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block main %}
+<div class="container mt-5 text-white">
+    <h1 class="display-4 fw-bold mb-4">🛒 Mon Panier</h1>
+
+    {% if cart_items %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <ul class="list-group mb-4 shadow">
+                    {% for item in cart_items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+
+                            <span class="fw-bold text-dark">{{ item.name }}</span>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="text-danger fs-5 fw-bold">{{ item.price }} DH</span>
+
+                                <form action="/remove_item" method="post" class="m-0">
+                                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-circle d-flex align-items-center justify-content-center" title="Retirer cet article" style="width: 32px; height: 32px; border: 1px solid #dc3545;">
+                                        &times;
+                                    </button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <h3 class="text-white mb-4">Total à payer : <span class="text-warning">{{ total_price }} DH</span></h3>
+
+                <form action="/checkout" method="post">
+                    <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold rounded-pill">
+                        VALIDER LA COMMANDE ET PAYER À LA BUVETTE
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <p class="lead text-center mb-5 pb-5">Votre panier est vide. Ajoutez quelques plats délicieux !</p>
+
+        <div class="text-center mt-5 pt-5">
+            <a href="/" class="btn btn-outline-danger btn-lg px-5 mt-5">Retour au Menu</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

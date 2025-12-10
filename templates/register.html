@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block main %}
+<div class="container h-100">
+    <div class="row justify-content-center align-items-center h-100">
+
+        <div class="col-md-6 col-lg-5 my-auto py-5">
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header text-white text-center py-3" style="background-color: var(--ensias-red);">
+                    <h4 class="m-0 fw-bold">Créer un compte</h4>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form action="/register" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-bold small">Prénom</label>
+                            <input class="form-control form-control-lg bg-light border-0" name="first_name" type="text"
+                                placeholder="ex: Yasser" required autofocus>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-bold small">Nom de famille</label>
+                            <input class="form-control form-control-lg bg-light border-0" name="last_name" type="text"
+                                placeholder="ex: MOULAY" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-bold small">Vous êtes ?</label>
+                            <select class="form-select form-select-lg bg-light border-0" name="role" id="roleSelect"
+                                onchange="toggleFields()">
+                                <option value="student" selected>Étudiant</option>
+                                <option value="admin">Chef Cuisinier</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="apogeeDiv">
+                            <label class="form-label text-dark fw-bold small">Code Apogée</label>
+                            <input class="form-control form-control-lg bg-light border-0" name="apogee" type="text"
+                                placeholder="ex: 19001234">
+                            <small class="text-muted" style="font-size: 0.7rem;">Obligatoire pour valider les
+                                commandes.</small>
+                        </div>
+
+                        <div class="mb-3 bg-danger-subtle p-3 rounded-3" id="secretCodeDiv" style="display: none;">
+                            <label class="form-label text-danger fw-bold small">Code Secret Staff</label>
+                            <input class="form-control border-danger" name="secret_code" type="password"
+                                placeholder="Code requis">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-dark fw-bold small">Mot de passe</label>
+                            <input class="form-control form-control-lg bg-light border-0" name="password"
+                                type="password" placeholder="••••••" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-dark fw-bold small">Confirmer le mot de passe</label>
+                            <input class="form-control form-control-lg bg-light border-0" name="confirmation"
+                                type="password" placeholder="••••••" required>
+                        </div>
+
+                        <button class="btn btn-dark w-100 btn-lg fw-bold rounded-pill" type="submit"
+                            style="background-color: var(--ensias-red); border:none;">
+                            S'INSCRIRE
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer text-center bg-light py-3 border-0">
+                    <small class="text-muted">Déjà un compte ? <a href="/login"
+                            class="text-decoration-none fw-bold text-danger">Se connecter</a></small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = toggleFields;
+
+    function toggleFields() {
+        var role = document.getElementById("roleSelect").value;
+        var secretDiv = document.getElementById("secretCodeDiv");
+        var apogeeDiv = document.getElementById("apogeeDiv");
+
+        if (role === "admin") {
+            secretDiv.style.display = "block";
+            apogeeDiv.style.display = "none";
+        } else {
+            secretDiv.style.display = "none";
+            apogeeDiv.style.display = "block";
+        }
+    }
+</script>
+{% endblock %}
